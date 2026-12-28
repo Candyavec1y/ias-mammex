@@ -43,7 +43,8 @@ Pour essayer rapidement, choisir un des **cas de référence** dans le menu en h
 
 ## 3. Interface expert — http://127.0.0.1:8765/expert
 
-Code d'accès par défaut : **`expert-sein`**. Il est modifiable dans `data/config.json`, créé au premier lancement.
+Code d'accès par défaut : **`expert-sein`**. Il est modifiable dans `data/config.json`, créé au premier lancement
+et ignoré par Git : changez-le avant tout usage réel, il ne sera pas publié.
 
 - **Règles** : modifier la prémisse, la conclusion, le CF et la recommandation ; activer, désactiver, ajouter ou supprimer
   une règle. La prémisse est vérifiée en direct (faute de frappe, fait inconnu, niveau incohérent).
@@ -89,9 +90,11 @@ mammex/base.py                lecture, écriture et versions de la base
 mammex/serveur.py             serveur web local (bibliothèque standard Python uniquement)
 data/base_connaissances.json  LA base de connaissances (règles, méta-règles, heuristiques, questions)
 data/cas_reference.json       cas de référence (tests de non-régression)
-data/versions/                historique des versions (créé au premier lancement)
+data/config.json              port et code d'accès expert (créé au premier lancement, non versionné)
+data/versions/                historique des versions (la version 1, base initiale, est fournie)
 web/                          interfaces médecin et expert (HTML / CSS / JavaScript, sans dépendance)
 tests/test_cas.py             tests
+LICENSE                       licence MIT
 ```
 
 ## 6. Choix d'implémentation
@@ -120,3 +123,7 @@ Ces points précisent ce que la spécification initiale laisse implicite.
 - Fonction d'appartenance « âgée » : « avant **40** ans → μ = 0 » ; la formule et les notes disent **50**, et c'est 50 qui est implémenté.
 - Cas 4 : R10 sans MR4 vaut **0,29** en calcul exact (0,85 × 0,3468). La spécification donne 0,30 car elle arrondit 0,35 avant
   de multiplier ; la conclusion ne change pas.
+
+## 7. Licence
+
+Projet distribué sous licence MIT : voir [LICENSE](LICENSE).
