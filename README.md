@@ -3,6 +3,29 @@
 > Aide à la décision : MAMMEX ne remplace pas l'avis du médecin, et seule la biopsie confirme un cancer.
 > Les facteurs de certitude (CF) de la base doivent être validés par les sénologues référents avant tout usage clinique.
 
+![Résultat d'une consultation dans Mammex](docs/resultat.png)
+
+MAMMEX est un prototype étudiant de système expert. Le médecin répond à des questions guidées ; le moteur
+applique 11 règles de décision, tient compte de l'incertitude des réponses, propose une hypothèse et explique
+son raisonnement.
+
+**Ma contribution :** les règles de décision et l'interface.
+
+## 1. Lancer MAMMEX
+
+Il faut seulement **Python 3.8 ou plus récent** : aucune bibliothèque à installer.
+
+```bash
+git clone https://github.com/Candyavec1y/ias-mammex.git
+cd ias-mammex
+python3 lancer.py
+```
+
+Le navigateur s'ouvre sur l'interface médecin. Sur Mac, on peut aussi double-cliquer sur `Lancer MAMMEX.command`.
+Options : `--port 9000` pour changer de port, `--sans-navigateur` pour ne pas ouvrir le navigateur.
+
+Pour essayer rapidement, choisir un des **cas de référence** dans le menu en haut de la page.
+
 ## 2. Interface médecin — http://127.0.0.1:8765/
 
 - **Saisie guidée** en 4 étapes (Terrain → Clinique → Imagerie → Biopsie), une question à la fois,
